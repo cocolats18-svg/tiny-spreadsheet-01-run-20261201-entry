@@ -49,8 +49,8 @@ function W(x){
   if(x===1){const s=a.toLowerCase(),t=b.toLowerCase();return s<t?-1:s>t?1:0;}
   return a<b?-1:a>b?1:0;
  },y=(a,b)=>a!==null&&b!==null&&!e(a)&&!e(b)&&k(a)===k(b),h=s=>s[0]=='r'?[s[1],s[2],s[1],s[2]]:s[0]=='g'?s.slice(1):null;
- const g=(c,r)=>{const d=m.get(r*32+c);return!d?null:!d.a?d.v:Y.has(d)?E7:d.v===undefined?d.v=ev(d.a)??0:d.v;};
- const l=([a,b,c,d])=>{const o=[];for(let r=b;r<=d;r++)for(let x=a;x<=c;x++)o.push(g(x,r));return o;},
+ const g=(c,r)=>{const d=m.get(r*32+c);return!d?null:!d.a?d.v:Y.has(d)?E7:d.v??(d.v=ev(d.a)??0);};
+ const l=([a,b,c,d],o=[])=>{for(let r=b;r<=d;r++)for(let x=a;x<=c;x++)o.push(g(x,r));return o;},
  w=a=>{const o=[];for(const n of a){const q=h(n);if(q){for(const v of l(q)){if(e(v))return v;if(Q(v))o.push(v);}}else{const v=N(ev(n));if(e(v))return v;o.push(v);}}return o;},
  M=(v,a,t)=>{let f=-1;for(let k=0;k<a.length;k++){const s=a[k];if(!y(s,v))continue;const o=p(s,v);if(!t){if(!o)return k;}else if(o*(t||-1)<=0)f=k;else break;}return f;},
  z=(a,s,t)=>a.length>=s&&a.length<=t;
